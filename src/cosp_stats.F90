@@ -482,6 +482,11 @@ END SUBROUTINE COSP_CHANGE_VERTICAL_GRID
              icls = 3
           endif
        endif
+!      Move line 613-615 initialization of CFODD to below (outside of subcolumn loop)
+
+       scolcls(:,:) = 0
+       scolcls2(:,:) = 0 
+       scolcls3(:,:) = 0 
 
        !CDIR NOLOOPCHG
        do j = 1, Ncolumns, 1
@@ -605,9 +610,9 @@ END SUBROUTINE COSP_CHANGE_VERTICAL_GRID
           
            !! retrieve the CFODD array based on Reff
           icls = 0
-          scolcls(:,:) = 0
-          scolcls2(:,:) = 0 
-          scolcls3(:,:) = 0 
+          !scolcls(:,:) = 0
+          !scolcls2(:,:) = 0 
+          !scolcls3(:,:) = 0 
           
           if (    liqreff(i) .ge. CFODD_BNDRE(1) .and. liqreff(i) .lt. CFODD_BNDRE(2) .and. &
                .not. icoldct ) then !.and. .not. fracmulti ) then
